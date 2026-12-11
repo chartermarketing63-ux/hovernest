@@ -1,0 +1,122 @@
+// Central place for everything you may want to change without touching layout code.
+
+export const SITE = {
+  name: 'Hovernest',
+  url: 'https://hovernest.com',
+  tagline: 'Drone delivery, built for India.',
+  goal: "Our goal is to become India's largest drone delivery partner by 2030.",
+  // TODO(hovernest): confirm the real contact email + phone and social links.
+  email: 'hello@hovernest.com',
+  phone: '',
+  socials: [] as { label: string; href: string }[],
+};
+
+// Razorpay Payment Page / Payment Link for the internship (₹3,999).
+// Set NEXT_PUBLIC_RAZORPAY_URL in Vercel → Project → Settings → Environment Variables,
+// or paste the link here. While empty, Enroll buttons scroll to the enrol section.
+export const RAZORPAY_URL = process.env.NEXT_PUBLIC_RAZORPAY_URL || '';
+
+// The SaaS-style promo video for the top of the internship page.
+// Drop an .mp4 into /public/video/ and set the path, or use a hosted MP4/YouTube embed URL.
+export const INTERNSHIP_VIDEO = {
+  src: process.env.NEXT_PUBLIC_INTERNSHIP_VIDEO || '', // e.g. '/video/internship.mp4'
+  poster: '/creatives/lab-dark.webp',
+};
+
+export const INTERNSHIP = {
+  price: '₹3,999',
+  duration: '1 month',
+  mode: 'Online',
+  format: 'One individual project per student',
+  prize: '₹10,000',
+  prizeExtras: ['A mystery gift', 'A drone named after you'],
+};
+
+export type Track = {
+  id: string;
+  n: string;
+  title: string;
+  short: string;
+  blurb: string;
+  examples: string;
+  departments: string[];
+  modules: string[];
+  icon: 'gear' | 'chip' | 'code';
+};
+
+export const TRACKS: Track[] = [
+  {
+    id: 'hardware',
+    n: '01',
+    title: 'Drone Hardware and Design',
+    short: 'Hardware & Design',
+    blurb: 'Shape the aircraft. Design what it carries and where it lands.',
+    examples: 'Airframe design, payload bays, and temperature-controlled medical boxes.',
+    departments: [
+      'Mechanical', 'Aerospace', 'Mechatronics', 'Production', 'Industrial',
+      'Civil', 'Architecture', 'Biomedical', 'Chemical', 'Pharma',
+    ],
+    modules: [
+      'Airframe design',
+      'Payload bay and payload drop mechanism',
+      'Propulsion and propeller design',
+      'Temperature-controlled medical box (vaccines, blood, medicines)',
+      'Drone hub, landing pad, and battery swap station',
+      'Manufacturing plan and cost reduction',
+      'Safety case and DGCA compliance checklist',
+    ],
+    icon: 'gear',
+  },
+  {
+    id: 'electronics',
+    n: '02',
+    title: 'Drone Electronics and Embedded Systems',
+    short: 'Electronics & Embedded',
+    blurb: 'Give it senses, power and reflexes.',
+    examples: 'Sensors, battery management, and flight control.',
+    departments: ['ECE', 'EEE', 'Instrumentation', 'Robotics'],
+    modules: [
+      'Battery management system',
+      'Sensor integration',
+      'Telemetry and radio link',
+      'Power distribution',
+      'Flight control logic',
+      'Failsafe and return-to-base',
+      'Battery health monitoring hardware',
+    ],
+    icon: 'chip',
+  },
+  {
+    id: 'software',
+    n: '03',
+    title: 'Drone Software and AI',
+    short: 'Software & AI',
+    blurb: 'Build the apps and intelligence that run the fleet.',
+    examples: 'Ordering apps, live tracking, and AI route planning.',
+    departments: ['CSE', 'IT', 'AI/ML', 'Data Science', 'Cybersecurity'],
+    modules: [
+      'Hospital and customer ordering app',
+      'Live tracking and notifications',
+      'Ground control station',
+      'Fleet admin dashboard',
+      'Backend and API',
+      'Route and weather optimizer (AI)',
+      'Vision module (AI) for obstacles and safe landing',
+      'Maintenance app',
+      'Security module',
+      'Analytics and reports',
+      'Emergency alerts',
+      'Simulator',
+    ],
+    icon: 'code',
+  },
+];
+
+export const JUDGING = ['Performance', 'Safety', 'Cost', 'Originality', 'Presentation'];
+
+export const NAV = [
+  { href: '/technology', label: 'Technology' },
+  { href: '/internship', label: 'Internship' },
+  { href: '/company', label: 'Company' },
+  { href: '/careers', label: 'Careers' },
+];
