@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Inter_Tight } from 'next/font/google';
+import { Inter, Anton } from 'next/font/google';
+import Analytics from '@/components/Analytics';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const display = Inter_Tight({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
+const display = Anton({ subsets: ['latin'], weight: '400', variable: '--font-mega', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hovernest.com'),
   title: { default: 'Hovernest — Drone delivery, built for India', template: '%s · Hovernest' },
-  description: "Hovernest flies blood, vaccines and medicines across India by drone. Our goal is to become India's largest drone delivery partner by 2030.",
+  description: "Hovernest builds AI-native VTOL drone platforms for medical logistics, agriculture and inspection. Built in Chennai. Our goal: India's largest drone delivery partner by 2030.",
   icons: { icon: '/icon.png', apple: '/apple-touch-icon.png' },
   openGraph: {
     title: 'Hovernest — Drone delivery, built for India',
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: '#0b0b0e' };
+export const viewport: Viewport = { themeColor: '#14130f' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main>{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

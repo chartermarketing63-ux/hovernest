@@ -45,7 +45,7 @@ export default function InternshipPage() {
         <div className="wrap ihero-grid">
           <div className="ihero-copy">
             <p className="eyebrow eyebrow--light">Drone internship for college students</p>
-            <h1 className="display display--md">Build real drones.<br /><span className="grad">In one month.</span></h1>
+            <h1 className="mega mega--xxl mega--light">Build real drones.<br /><span className="grad">In one month.</span></h1>
             <p className="hero-sub">Work on a real module of India&apos;s drone delivery system: hardware, electronics or AI. Online, individual, and judged by the Hovernest team.</p>
             <div className="btn-row">
               <EnrollButton variant="light" />
@@ -66,8 +66,8 @@ export default function InternshipPage() {
         <div className="wrap">
           <Reveal className="sec-head sec-head--center">
             <p className="eyebrow">Choose your track</p>
-            <h2 className="h1">One Internship. Three Tracks.</h2>
-            <p className="lead">Every student works individually on one module. Here&apos;s what you could build.</p>
+            <h2 className="mega mega--xl">One Internship. Three Tracks.</h2>
+            <p className="body-l">Every student works individually on one module. Here&apos;s what you could build.</p>
           </Reveal>
           <TrackCards detailed />
         </div>
@@ -77,7 +77,7 @@ export default function InternshipPage() {
         <div className="wrap prize-section">
           <Reveal className="sec-head">
             <p className="eyebrow eyebrow--light">The prize</p>
-            <h2 className="h1 h1--light">Win {INTERNSHIP.prize}.<br />And a drone with your name on it.</h2>
+            <h2 className="mega mega--xl mega--light">Win {INTERNSHIP.prize}.<br />And a drone with your name on it.</h2>
           </Reveal>
           <Reveal delay={100}><PrizeCard /></Reveal>
           <Reveal className="judging" delay={180}>
@@ -91,7 +91,7 @@ export default function InternshipPage() {
         <div className="wrap">
           <Reveal className="sec-head">
             <p className="eyebrow">How it works</p>
-            <h2 className="h2">From enrolment to presentation in 4 weeks.</h2>
+            <h2 className="mega">From enrolment to presentation in 4 weeks.</h2>
           </Reveal>
           <ol className="timeline">
             {STEPS.map((s, i) => (
@@ -106,10 +106,10 @@ export default function InternshipPage() {
       </section>
 
       <section className="section section--cream">
-        <div className="wrap gallery">
+        <div className="wrap">
           <Reveal className="sec-head sec-head--center">
             <p className="eyebrow">Don&apos;t just study the future</p>
-            <h2 className="h2">Build it.</h2>
+            <h2 className="mega">Build it.</h2>
           </Reveal>
           <div className="gallery-grid">
             {['build-it', 'lab-dark', 'what-if'].map((g, i) => (
@@ -125,7 +125,7 @@ export default function InternshipPage() {
         <div className="wrap faq-wrap">
           <Reveal className="sec-head">
             <p className="eyebrow">Questions</p>
-            <h2 className="h2">Good to know.</h2>
+            <h2 className="mega">Good to know.</h2>
           </Reveal>
           <div className="faq">
             {FAQ.map((f) => (
@@ -142,7 +142,7 @@ export default function InternshipPage() {
         <div className="wrap enroll-grid">
           <Reveal>
             <p className="eyebrow eyebrow--light">Enroll</p>
-            <h2 className="h1 h1--light">Your seat is {INTERNSHIP.price}.</h2>
+            <h2 className="mega mega--xl mega--light">Your seat is {INTERNSHIP.price}.</h2>
             <ul className="checks">
               <li><IconCheck /> 1-month online internship</li>
               <li><IconCheck /> One real module of the Hovernest system, built by you</li>

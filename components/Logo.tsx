@@ -4,6 +4,15 @@ type Props = { className?: string; mono?: boolean; wordmark?: boolean };
 export function LogoMark({ className, color = 'currentColor' }: { className?: string; color?: string }) {
   return (
     <svg className={className} viewBox="55 295 915 375" fill={color} aria-hidden="true">
+      <defs>
+        <mask id="hn-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+          <rect width="1024" height="1024" fill="#fff" />
+          <rect x="405" y="541" width="216" height="15" rx="7.5" fill="#000" />
+          <rect x="405" y="626" width="216" height="15" rx="7.5" fill="#000" />
+          <circle cx="549" cy="591" r="9" fill="#000" />
+          <circle cx="600" cy="591" r="17" fill="none" stroke="#000" strokeWidth="7" />
+        </mask>
+      </defs>
       <g stroke={color} strokeLinecap="round" fill="none" strokeWidth="13">
         <path d="M446 331 A93 93 0 0 1 578 331" />
         <path d="M468 353 A62 62 0 0 1 556 353" />
@@ -25,13 +34,7 @@ export function LogoMark({ className, color = 'currentColor' }: { className?: st
       <rect x="310" y="584" width="48" height="10" rx="4" />
       <rect x="668" y="584" width="48" height="10" rx="4" />
       {/* body */}
-      <path d="M340 652 L358 545 Q363 517 395 517 L630 517 Q662 517 667 545 L685 652 Q687 666 672 666 L353 666 Q338 666 340 652 Z" />
-      <g fill="#fff" className="logo-cut">
-        <rect x="405" y="541" width="216" height="15" rx="7.5" />
-        <rect x="405" y="626" width="216" height="15" rx="7.5" />
-        <circle cx="549" cy="591" r="9" />
-      </g>
-      <circle cx="600" cy="591" r="17" fill="none" stroke="#fff" strokeWidth="7" className="logo-cut-s" />
+      <path mask="url(#hn-cut)" d="M340 652 L358 545 Q363 517 395 517 L630 517 Q662 517 667 545 L685 652 Q687 666 672 666 L353 666 Q338 666 340 652 Z" />
     </svg>
   );
 }

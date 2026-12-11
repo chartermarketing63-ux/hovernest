@@ -1,55 +1,92 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
+import LogoStrip from '@/components/LogoStrip';
+import { COMMITMENTS, GALLERY, TEAM } from '@/lib/content';
+import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Company', description: "Hovernest is building India's drone delivery network. Our goal: India's largest drone delivery partner by 2030." };
-
-const VALUES = [
-  { t: 'People first', d: 'Every flight exists to get something important to someone who needs it.' },
-  { t: 'Safety, always', d: 'We design for failure, test relentlessly and work closely with regulators.' },
-  { t: 'Built in India', d: 'Designed and engineered here, for Indian geography, weather and scale.' },
-  { t: 'Grow talent', d: 'We bring students into real engineering work, early.' },
-];
+export const metadata: Metadata = {
+  title: 'Company',
+  description: "Hovernest Private Limited builds AI-native VTOL drone platforms in Chennai. Our goal: India's largest drone delivery partner by 2030.",
+};
 
 export default function CompanyPage() {
   return (
     <>
       <section className="phero">
         <div className="wrap">
-          <p className="eyebrow">Company</p>
-          <h1 className="display display--md display--dark">We&apos;re building the sky&apos;s delivery network for India.</h1>
+          <p className="eyebrow">About Hovernest</p>
+          <h1 className="mega mega--xxl">Autonomous drone<br />innovation.</h1>
+          <p className="body-l">We build next-generation autonomous aerial systems, designed for real-world reliability. Built in India, engineered for global deployment.</p>
         </div>
       </section>
+
       <section className="section section--white">
-        <div className="wrap two-col">
-          <Reveal><h2 className="h2">Our mission</h2></Reveal>
-          <Reveal delay={100}>
-            <p className="lead">Make essential deliveries fast, reliable and reachable for every Indian, starting with healthcare. Blood, vaccines and medicines shouldn&apos;t depend on traffic or terrain.</p>
-          </Reveal>
-        </div>
-        <div className="wrap two-col">
-          <Reveal><h2 className="h2">Our goal</h2></Reveal>
-          <Reveal delay={100}>
-            <p className="lead">Become India&apos;s largest drone delivery partner by 2030, working with hospitals, health systems, governments and businesses across the country.</p>
+        <div className="wrap vision">
+          <Reveal><p className="eyebrow">Our vision</p></Reveal>
+          <Reveal delay={80}>
+            <p className="statement">Drone delivery, within reach of every community in India. <span className="muted">Our goal is to become India&apos;s largest drone delivery partner by 2030, and to bring the science behind it along for the ride, so more people understand how autonomous flight actually works.</span></p>
+            <p className="signoff">— Brighten Samuel &amp; the Hovernest team</p>
           </Reveal>
         </div>
       </section>
+
       <section className="section section--cream">
         <div className="wrap">
-          <Reveal className="sec-head"><p className="eyebrow">What we value</p><h2 className="h2">How we work.</h2></Reveal>
-          <div className="values">
-            {VALUES.map((v, i) => (
-              <Reveal key={v.t} className="value" delay={i * 80}><h3>{v.t}</h3><p>{v.d}</p></Reveal>
+          <Reveal className="sec-head"><p className="eyebrow">The mission</p><h2 className="mega mega--xl">Three commitments<br />behind every flight.</h2></Reveal>
+          <div className="cards3">
+            {COMMITMENTS.map((c, i) => (
+              <Reveal key={c.title} className="card-img" delay={i * 80}>
+                <div className="card-img-media"><img src={c.image} alt="" loading="lazy" /></div>
+                <h3 className="mega mega--sm">{c.title}</h3>
+                <p className="body-s">{c.body}</p>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
+
       <section className="section section--white">
-        <div className="wrap split-cta split-cta--light">
-          <Reveal><h2 className="h2">Fly with us.</h2><p className="lead">Partners, talent and investors: we&apos;d love to hear from you.</p></Reveal>
+        <div className="wrap">
+          <Reveal className="sec-head"><p className="eyebrow">Leadership</p><h2 className="mega mega--xl">The people behind<br />the platform.</h2></Reveal>
+          <div className="team">
+            {TEAM.map((t, i) => (
+              <Reveal key={t.name} className="person" delay={i * 80}>
+                <span className="person-avatar" aria-hidden>{t.initials}</span>
+                <h3>{t.name}</h3>
+                <p className="person-role">{t.role}</p>
+                <p className="body-s">{t.bio}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <LogoStrip />
+
+      <section className="section section--dark" id="gallery">
+        <div className="wrap">
+          <Reveal className="sec-head"><p className="eyebrow eyebrow--light">Gallery</p><h2 className="mega mega--xl mega--light">Missions, technology<br />and field operations.</h2></Reveal>
+          <div className="gallery">
+            {GALLERY.map((g, i) => (
+              <Reveal key={g.src} as="figure" className={`gallery-tile ${i === 0 ? 'is-wide' : ''}`} delay={(i % 3) * 70}>
+                <img src={g.src} alt={g.t} loading="lazy" />
+                <figcaption><span>{g.k}</span><strong>{g.t}</strong><em>{g.l}</em></figcaption>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--cream">
+        <div className="wrap split-cta">
+          <Reveal>
+            <h2 className="mega">Help build the future of autonomous logistics.</h2>
+            <p className="body-m">{SITE.legalName} · {SITE.address.join(' ')}</p>
+          </Reveal>
           <Reveal className="split-cta-actions" delay={100}>
-            <Link href="/partner" className="btn btn--primary">Partner with Us</Link>
-            <Link href="/careers" className="btn btn--ghost">Careers</Link>
+            <Link href="/careers" className="btn btn--primary">View open roles</Link>
+            <Link href="/partner" className="btn btn--ghost">Partner with Us</Link>
           </Reveal>
         </div>
       </section>

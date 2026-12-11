@@ -1,111 +1,80 @@
 import Link from 'next/link';
 import HeroScroll from '@/components/HeroScroll';
+import Kinetic from '@/components/Kinetic';
+import PinnedStories from '@/components/PinnedStories';
+import LogoStrip from '@/components/LogoStrip';
+import HowItWorks from '@/components/HowItWorks';
+import WhyDiamonds from '@/components/WhyDiamonds';
 import Reveal from '@/components/Reveal';
 import TrackCards from '@/components/TrackCards';
 import FormatStrip from '@/components/FormatStrip';
 import PrizeCard from '@/components/PrizeCard';
 import EnrollButton from '@/components/EnrollButton';
-import { IconBattery, IconBox, IconHospital, IconPill, IconRoute, IconShield, IconSnow, IconVillage, IconArrow } from '@/components/Icons';
-
-const STEPS = [
-  { n: '01', t: 'Order', d: 'A hospital, pharmacy or customer places an order in the Hovernest app. We confirm in seconds.' },
-  { n: '02', t: 'Fly', d: 'The drone lifts off from a local hub and takes the fastest safe route, planned around weather and obstacles.' },
-  { n: '03', t: 'Deliver', d: 'The payload is dropped gently at the destination. The drone flies home, swaps its battery and is ready again.' },
-];
-
-const WHO = [
-  { I: IconHospital, t: 'Hospitals & blood banks', d: 'Units of blood and critical supplies, between facilities, on demand.' },
-  { I: IconPill, t: 'Pharmacies', d: 'Medicines to patients and clinics without the wait for road transport.' },
-  { I: IconVillage, t: 'Rural health centres', d: 'Vaccines and essentials to places roads reach slowly, or not at all.' },
-  { I: IconBox, t: 'Businesses', d: 'Fast, low-emission delivery for urgent, high-value parcels.' },
-];
-
-const TECH = [
-  { I: IconSnow, t: 'Temperature-controlled medical box', d: 'Keeps vaccines, blood and medicines in range for the whole flight.' },
-  { I: IconRoute, t: 'AI route & weather planning', d: 'Every flight path is optimised for speed, safety and conditions.' },
-  { I: IconBattery, t: 'Hubs with battery swap', d: 'Landing pads and swap stations keep the fleet flying all day.' },
-  { I: IconShield, t: 'Safety by design', d: 'Failsafes, return-to-base and a DGCA-focused compliance process.' },
-];
+import { IconArrow } from '@/components/Icons';
+import { USE_CASES, NEUROFC, HERO_SPECS, ARTICLE } from '@/lib/content';
 
 export default function Home() {
   return (
     <>
       <HeroScroll />
 
+      <div className="arch" aria-hidden />
+      <Kinetic
+        lines={[
+          ['Delivery', 'that', { img: '/images/site/medical_delivery.webp', alt: '' }],
+          ['reaches', 'every'],
+          [{ img: '/images/site/landing_pad.webp', alt: '' }, 'corner', 'of'],
+          ['India.'],
+        ]}
+      />
+
+      <PinnedStories eyebrow="One architecture. Every frontier." stories={USE_CASES} />
+
+      <LogoStrip />
+
+      <HowItWorks />
+
+      <section className="band">
+        <div className="band-glow" aria-hidden />
+        <div className="wrap band-inner">
+          <Reveal><h2 className="mega mega--xl mega--light">Hours become<br />minutes.</h2></Reveal>
+          <Reveal className="band-foot" delay={100}>
+            <ul className="specs">
+              {HERO_SPECS.map((s) => (
+                <li key={s.l}><b>{s.v}<small>{s.u}</small></b><span>{s.l}</span></li>
+              ))}
+            </ul>
+            <Link href="/partner" className="btn btn--light">Partner with Us</Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <WhyDiamonds />
+
       <section className="section section--cream">
-        <div className="wrap">
-          <Reveal>
-            <p className="statement">
-              Roads are slow. Emergencies are not. <span className="muted">Hovernest flies essential supplies straight to the people who need them, across cities, hills and villages.</span>
-            </p>
+        <div className="wrap nfc">
+          <Reveal className="nfc-media"><img src="/images/site/neurofc_board.webp" alt="NeuroFC flight controller board" loading="lazy" /></Reveal>
+          <Reveal className="nfc-copy" delay={100}>
+            <p className="eyebrow">NeuroFC</p>
+            <h2 className="mega">The flight controller that thinks ahead.</h2>
+            <p className="body-m">NeuroFC replaces single-loop PID logic with a layered decision architecture: parallel perception, world-modelling and contingency threads that respond to adversarial inputs in under 20 milliseconds.</p>
+            <ul className="stats">
+              {NEUROFC.stats.map((s) => <li key={s.l}><b>{s.v}</b><span>{s.l}</span></li>)}
+            </ul>
+            <ul className="nfc-how">
+              {NEUROFC.how.map((h) => <li key={h.t}><strong>{h.t}</strong><span>{h.d}</span></li>)}
+            </ul>
+            <Link href="/technology" className="link-arrow">Explore the technology <IconArrow /></Link>
           </Reveal>
         </div>
       </section>
 
-      <section className="section section--cream section--tight-top" id="how">
-        <div className="wrap">
-          <Reveal className="sec-head">
-            <p className="eyebrow">How it works</p>
-            <h2 className="h2">Order. Fly. Deliver.</h2>
-          </Reveal>
-          <div className="steps">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.n} className="step" delay={i * 100}>
-                <span className="step-n">{s.n}</span>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--white">
-        <div className="wrap">
-          <Reveal className="sec-head sec-head--split">
-            <div>
-              <p className="eyebrow">Who we serve</p>
-              <h2 className="h2">Built for the deliveries that can&apos;t wait.</h2>
-            </div>
-            <Link href="/partner" className="link-arrow">Become a partner <IconArrow /></Link>
-          </Reveal>
-          <div className="who">
-            {WHO.map(({ I, t, d }, i) => (
-              <Reveal key={t} className="who-card" delay={i * 80}>
-                <I className="who-ico" />
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--dark tech-teaser">
-        <div className="wrap tech-teaser-grid">
-          <Reveal className="tech-teaser-copy">
-            <p className="eyebrow eyebrow--light">Technology</p>
-            <h2 className="h2 h2--light">One aircraft. A whole system behind it.</h2>
-            <p className="lead lead--light">Airframe, electronics and software designed together, so every delivery is fast, cold-chain safe and tracked end to end.</p>
-            <Link href="/technology" className="btn btn--light">See the technology</Link>
-          </Reveal>
-          <div className="tech-list">
-            {TECH.map(({ I, t, d }, i) => (
-              <Reveal key={t} className="tech-item" delay={i * 80}>
-                <I className="tech-ico" />
-                <div><h3>{t}</h3><p>{d}</p></div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--cream" id="internship">
+      <section className="section section--white" id="internship">
         <div className="wrap">
           <Reveal className="sec-head sec-head--center">
             <p className="eyebrow">Hovernest Internship · For college students</p>
-            <h2 className="h1">One Internship. Three Tracks.</h2>
-            <p className="lead">Pick the track that fits your department and build one real module of our drone delivery system, on your own.</p>
+            <h2 className="mega mega--xl">One Internship.<br />Three Tracks.</h2>
+            <p className="body-l">Pick the track that fits your department and build one real module of our drone delivery system, on your own.</p>
           </Reveal>
           <FormatStrip />
           <TrackCards />
@@ -119,13 +88,35 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section section--cream">
+        <div className="wrap">
+          <Reveal className="sec-head sec-head--split">
+            <h2 className="mega">From the journal</h2>
+          </Reveal>
+          <Reveal>
+            <Link href={`/journal/${ARTICLE.slug}`} className="journal-card">
+              <div className="journal-media"><img src={ARTICLE.image} alt="" loading="lazy" /></div>
+              <div className="journal-copy">
+                <p className="eyebrow">{ARTICLE.category} · {ARTICLE.read}</p>
+                <h3 className="mega mega--sm">{ARTICLE.title}</h3>
+                <p className="body-m">{ARTICLE.dek}</p>
+                <span className="link-arrow">Read article <IconArrow /></span>
+              </div>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="section section--white goal">
         <div className="wrap goal-grid">
           <Reveal><span className="goal-year">2030</span></Reveal>
           <Reveal className="goal-copy" delay={120}>
-            <h2 className="h2">India&apos;s largest drone delivery partner.</h2>
-            <p className="lead">That is the goal. We&apos;re looking for hospitals, health systems, governments and businesses ready to fly with us.</p>
-            <Link href="/partner" className="btn btn--primary">Partner with Us</Link>
+            <h2 className="mega">India&apos;s largest drone delivery partner.</h2>
+            <p className="body-m">That is the goal. Start with a pilot programme: integrate it into your operations, evaluate the outcomes, and scale with confidence. Our team confirms a deployment timeline within five days.</p>
+            <div className="btn-row">
+              <Link href="/partner" className="btn btn--primary">Request a consultation</Link>
+              <Link href="/technology#platforms" className="btn btn--ghost">See the platforms</Link>
+            </div>
           </Reveal>
         </div>
       </section>

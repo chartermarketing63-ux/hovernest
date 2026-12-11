@@ -2,13 +2,26 @@
 
 export const SITE = {
   name: 'Hovernest',
+  legalName: 'Hovernest Private Limited',
   url: 'https://hovernest.com',
   tagline: 'Drone delivery, built for India.',
   goal: "Our goal is to become India's largest drone delivery partner by 2030.",
-  // TODO(hovernest): confirm the real contact email + phone and social links.
-  email: 'hello@hovernest.com',
-  phone: '',
-  socials: [] as { label: string; href: string }[],
+  email: 'info@hovernest.com',
+  careersEmail: 'careers@hovernest.com',
+  privacyEmail: 'privacy@hovernest.com',
+  legalEmail: 'legal@hovernest.com',
+  address: ['JAYA PLAZA, 25/10, 60FT Road,', 'SivaSakthi Nagar, Annanur, Cholambedu,', 'Chennai, Tamil Nadu 600062'],
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=JAYA+PLAZA+60FT+Road+Annanur+Chennai+600062',
+  hours: [
+    ['Monday — Friday', '9:00 AM – 6:00 PM IST'],
+    ['Saturday', '10:00 AM – 4:00 PM IST'],
+    ['Sunday', 'Closed'],
+  ],
+  socials: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/hovernest/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/hovernest.com_/' },
+    { label: 'X (Twitter)', href: 'https://x.com/Hovernest_com' },
+  ],
 };
 
 // Razorpay Payment Page / Payment Link for the internship (₹3,999).
@@ -17,9 +30,9 @@ export const SITE = {
 export const RAZORPAY_URL = process.env.NEXT_PUBLIC_RAZORPAY_URL || '';
 
 // The SaaS-style promo video for the top of the internship page.
-// Drop an .mp4 into /public/video/ and set the path, or use a hosted MP4/YouTube embed URL.
+// Drop an .mp4 into /public/video/ and set the path, or use a YouTube/Vimeo/Loom embed URL.
 export const INTERNSHIP_VIDEO = {
-  src: process.env.NEXT_PUBLIC_INTERNSHIP_VIDEO || '', // e.g. '/video/internship.mp4'
+  src: process.env.NEXT_PUBLIC_INTERNSHIP_VIDEO || '',
   poster: '/creatives/lab-dark.webp',
 };
 
@@ -42,6 +55,7 @@ export type Track = {
   departments: string[];
   modules: string[];
   icon: 'gear' | 'chip' | 'code';
+  image: string;
 };
 
 export const TRACKS: Track[] = [
@@ -66,6 +80,7 @@ export const TRACKS: Track[] = [
       'Safety case and DGCA compliance checklist',
     ],
     icon: 'gear',
+    image: '/images/site/spare_parts.webp',
   },
   {
     id: 'electronics',
@@ -85,6 +100,7 @@ export const TRACKS: Track[] = [
       'Battery health monitoring hardware',
     ],
     icon: 'chip',
+    image: '/images/site/neurofc_board.webp',
   },
   {
     id: 'software',
@@ -109,6 +125,7 @@ export const TRACKS: Track[] = [
       'Simulator',
     ],
     icon: 'code',
+    image: '/images/site/planning_room.webp',
   },
 ];
 
