@@ -2,7 +2,7 @@
 import { useScrollProgress, stepOf } from '@/lib/useScroll';
 import { COMMITMENTS, COMPLIANCE } from '@/lib/content';
 
-/** Black pinned section: headline + one framed image, cycling through the three commitments. */
+/** Black pinned section: headline + diamond-wipe image stage, cycling through the three commitments. */
 export default function WhyDiamonds() {
   const [ref, p] = useScrollProgress<HTMLElement>();
   const active = stepOf(p, COMMITMENTS.length);
@@ -20,27 +20,29 @@ export default function WhyDiamonds() {
             ))}
             <ul className="why-chips">{COMPLIANCE.map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
-          <figure className="why-frame">
-            {COMMITMENTS.map((c, i) => (
-              <img
-                key={c.image}
-                src={c.image}
-                alt=""
-                loading="lazy"
-                className={`why-img ${i === active ? 'is-on' : ''}`}
-              />
-            ))}
-            <figcaption className="why-cap">
-              <span className="why-count">
-                {String(active + 1).padStart(2, '0')} <em>/ {String(COMMITMENTS.length).padStart(2, '0')}</em>
-              </span>
-              <span className="why-steps" aria-hidden>
-                {COMMITMENTS.map((c, i) => (
-                  <i key={c.title} className={i <= active ? 'is-on' : ''} />
-                ))}
-              </span>
-            </figcaption>
-          </figure>
+          <div className="why-stage" style={{ ['--p' as string]: p.toFixed(4) }}>
+            <span className="why-ring why-ring--a" aria-hidden />
+            <span className="why-ring why-ring--b" aria-hidden />
+            <span className="why-ghost" aria-hidden>{String(active + 1).padStart(2, '0')}</span>
+            <figure className="why-frame">
+              {COMMITMENTS.map((c, i) => (
+                <div key={c.image} className={`why-layer ${i <= active ? 'is-on' : ''}`} style={{ zIndex: i + 1 }}>
+                  <img src={c.image} alt="" loading="lazy" />
+                </div>
+              ))}
+              <span key={active} className="why-burst" aria-hidden />
+              <figcaption className="why-cap">
+                <span className="why-count">
+                  {String(active + 1).padStart(2, '0')} <em>/ {String(COMMITMENTS.length).padStart(2, '0')}</em>
+                </span>
+                <span className="why-steps" aria-hidden>
+                  {COMMITMENTS.map((c, i) => (
+                    <i key={c.title} className={i <= active ? 'is-on' : ''} />
+                  ))}
+                </span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
         <div className="why-rail" aria-hidden><span style={{ transform: `scaleY(${p})` }} /></div>
       </div>
