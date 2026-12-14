@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SITE, NAV } from '@/lib/site';
+import { SITE, NAV, APPLY_URL } from '@/lib/site';
 import Logo from './Logo';
 
 export default function Footer() {
@@ -26,7 +26,7 @@ export default function Footer() {
               <h4>Work with us</h4>
               <ul>
                 <li><Link href="/partner">Partner with Us</Link></li>
-                <li><Link href="/internship">Apply for the internship</Link></li>
+                <li><a href={APPLY_URL} target="_blank" rel="noopener">Apply for the internship</a></li>
                 <li><Link href="/careers">Open roles</Link></li>
                 <li><Link href="/technology#platforms">Request a quote</Link></li>
               </ul>

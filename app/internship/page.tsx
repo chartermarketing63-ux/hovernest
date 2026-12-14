@@ -7,7 +7,7 @@ import TrackCards from '@/components/TrackCards';
 import Reveal from '@/components/Reveal';
 import StickyEnroll from '@/components/StickyEnroll';
 import { IconCheck, IconShield } from '@/components/Icons';
-import { INTERNSHIP, JUDGING, TRACKS, RAZORPAY_URL, SITE } from '@/lib/site';
+import { INTERNSHIP, JUDGING, TRACKS } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Drone Internship for College Students — ₹3,999',
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { t: 'Enroll', d: `Pay ${INTERNSHIP.price} securely via Razorpay and pick your track.` },
+  { t: 'Apply', d: 'Fill in the online application form and pick your track.' },
   { t: 'Get your module', d: 'You receive a module brief for your track. One module, one student.' },
   { t: 'Build for 4 weeks', d: 'Work online, on your own schedule, following the same 4-week plan as every intern.' },
   { t: 'Present & get judged', d: 'Submit your work. The best project in each track wins, plus one overall winner.' },
@@ -25,7 +25,7 @@ const FAQ = [
   { q: 'Who can apply?', a: 'College students from any branch listed in the three tracks. If your department is not listed, pick the track closest to the work you want to do.' },
   { q: 'Is it online?', a: 'Yes. The full internship is online and runs for 1 month.' },
   { q: 'Do I work in a team?', a: 'No. Every student works individually on one module, so your project is entirely yours to present.' },
-  { q: 'What does it cost?', a: `${INTERNSHIP.price}, one time. Payment is processed securely by Razorpay.` },
+  { q: 'What does it cost?', a: `${INTERNSHIP.price}, one time.` },
   { q: 'How are winners chosen?', a: `Projects are judged on ${JUDGING.map((j) => j.toLowerCase()).join(', ')}, adapted to each track. There is one winner per track, plus an overall winner who gets ${INTERNSHIP.prize}, a mystery gift and a drone named after them.` },
   { q: 'Who owns the work?', a: 'All designs and code created in the internship belong to Hovernest. Every student signs the internship agreement before starting.' },
   { q: 'Which track should I pick?', a: 'Mechanical, aerospace and related branches usually pick Hardware & Design. ECE, EEE, instrumentation and robotics pick Electronics & Embedded. CSE, IT, AI/ML, data science and cybersecurity pick Software & AI.' },
@@ -154,10 +154,7 @@ export default function InternshipPage() {
             <span className="enroll-price">{INTERNSHIP.price}</span>
             <span className="enroll-sub">One-time fee · {INTERNSHIP.mode} · {INTERNSHIP.duration}</span>
             <EnrollButton showPrice={false} className="btn--block btn--lg" />
-            {!RAZORPAY_URL && (
-              <p className="enroll-soon">Online payment opens shortly. To reserve a seat now, email <a href={`mailto:${SITE.email}?subject=Internship%20enrolment`}>{SITE.email}</a>.</p>
-            )}
-            <p className="enroll-secure"><IconShield /> Secure payment by Razorpay · UPI, cards, netbanking</p>
+            <p className="enroll-secure"><IconShield /> Opens the official Hovernest application form</p>
             <p className="enroll-fine">Designs and code belong to Hovernest. Agreement required.</p>
           </Reveal>
         </div>

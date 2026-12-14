@@ -24,9 +24,13 @@ export const SITE = {
   ],
 };
 
-// Razorpay Payment Page / Payment Link for the internship (₹3,999).
-// Set NEXT_PUBLIC_RAZORPAY_URL in Vercel → Project → Settings → Environment Variables,
-// or paste the link here. While empty, Enroll buttons scroll to the enrol section.
+// Internship application form (Zoho Forms). Every Apply / Enroll button opens it.
+// Override with NEXT_PUBLIC_APPLY_URL in Vercel → Project → Settings → Environment Variables.
+export const APPLY_URL =
+  process.env.NEXT_PUBLIC_APPLY_URL ||
+  'https://forms.zohopublic.in/infohove1/form/HovernestOnlineDroneInternshipApplicationEnrolment/formperma/jV64Vab5jdX6KRKoc0McCuMZHHYrzWlaqVWZyPTdyVk';
+
+// Razorpay Payment Page / Payment Link (not used by the buttons while the Zoho form handles enrolment).
 export const RAZORPAY_URL = process.env.NEXT_PUBLIC_RAZORPAY_URL || '';
 
 // The SaaS-style promo video for the top of the internship page.
