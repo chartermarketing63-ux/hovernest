@@ -2,7 +2,7 @@
 import { useScrollProgress, stepOf } from '@/lib/useScroll';
 import { COMMITMENTS, COMPLIANCE } from '@/lib/content';
 
-/** Black pinned section: headline + diamond-masked images, cycling through the three commitments. */
+/** Black pinned section: headline + one framed image, cycling through the three commitments. */
 export default function WhyDiamonds() {
   const [ref, p] = useScrollProgress<HTMLElement>();
   const active = stepOf(p, COMMITMENTS.length);
@@ -20,14 +20,27 @@ export default function WhyDiamonds() {
             ))}
             <ul className="why-chips">{COMPLIANCE.map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
-          <div className="diamonds">
+          <figure className="why-frame">
             {COMMITMENTS.map((c, i) => (
-              <div key={c.image} className={`diamond-set ${i === active ? 'is-on' : ''}`}>
-                <div className="diamond diamond--top" style={{ backgroundImage: `url(${c.image})` }} />
-                <div className="diamond diamond--bottom" style={{ backgroundImage: `url(${c.image})` }} />
-              </div>
+              <img
+                key={c.image}
+                src={c.image}
+                alt=""
+                loading="lazy"
+                className={`why-img ${i === active ? 'is-on' : ''}`}
+              />
             ))}
-          </div>
+            <figcaption className="why-cap">
+              <span className="why-count">
+                {String(active + 1).padStart(2, '0')} <em>/ {String(COMMITMENTS.length).padStart(2, '0')}</em>
+              </span>
+              <span className="why-steps" aria-hidden>
+                {COMMITMENTS.map((c, i) => (
+                  <i key={c.title} className={i <= active ? 'is-on' : ''} />
+                ))}
+              </span>
+            </figcaption>
+          </figure>
         </div>
         <div className="why-rail" aria-hidden><span style={{ transform: `scaleY(${p})` }} /></div>
       </div>
